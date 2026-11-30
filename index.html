@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>GeneGênio Lab 🧬 | Investigando os mistérios da hereditariedade</title>
   <meta name="description" content="Protótipo de ambiente de aprendizagem com inteligência artificial para investigar genética no 9º ano do Ensino Fundamental.">
-  <meta name="theme-color" content="#0E1036">
+  <meta name="theme-color" content="#FBF4E6">
 
   <!-- Favicon em emoji (dispensa arquivo de imagem) -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>">
 
-  <!-- Fontes: Bricolage Grotesque (títulos) e Atkinson Hyperlegible (texto, criada para máxima legibilidade) -->
+  <!-- Fontes: Fredoka (títulos, arredondada como o mascote) e Atkinson Hyperlegible (texto, criada para máxima legibilidade) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
@@ -64,12 +64,17 @@
   <header class="topo">
     <div class="topo__interno">
       <a class="marca" href="#inicio">
-        <svg class="marca__icone" aria-hidden="true"><use href="#i-dna"/></svg>
+        <img class="marca__icone" src="img/rosto.webp" alt="" width="48" height="48">
         <span class="marca__texto">
-          <span class="marca__nome">GeneGênio Lab <span aria-hidden="true">🧬</span></span>
+          <span class="marca__nome">GeneGênio<span class="marca__lab">Lab</span></span>
           <span class="marca__lema">Investigando os mistérios da hereditariedade</span>
         </span>
       </a>
+
+      <div class="letra" role="group" aria-label="Tamanho da letra">
+        <button type="button" id="letra-menos" aria-label="Diminuir a letra">A−</button>
+        <button type="button" id="letra-mais" aria-label="Aumentar a letra">A+</button>
+      </div>
 
       <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">
         <span class="menu-botao__barras" aria-hidden="true"></span>
@@ -96,89 +101,192 @@
     <section id="inicio" class="tela" aria-labelledby="t-inicio">
       <div class="heroi">
         <div class="heroi__texto">
-          <h1 id="t-inicio" class="revelar" style="--ordem:0" tabindex="-1">Olá, explorador(a)!</h1>
+          <p class="selo revelar" style="--ordem:0">Tutor de Genética · 9º ano</p>
+          <h1 id="t-inicio" class="revelar" style="--ordem:0" tabindex="-1">Bora decifrar o que vem no <span class="destaque">DNA</span>?</h1>
           <p class="heroi__fala revelar" style="--ordem:1">
-            Eu sou GeneGênio. Nossa missão é investigar como a genética influencia os seres vivos
-            e compreender, com base na ciência, a diversidade humana.
+            Eu sou o GeneGênio! Vamos investigar como as características passam de geração em geração
+            e entender, com base na ciência, por que a diversidade humana é tão incrível.
           </p>
           <div class="heroi__acoes revelar" style="--ordem:2">
             <a class="botao botao--primario" href="#conversar">
               <svg aria-hidden="true"><use href="#i-chat"/></svg>
-              Começar a investigação
+              Começar a missão
             </a>
             <a class="botao botao--contorno" href="#missoes">
               <svg aria-hidden="true"><use href="#i-bussola"/></svg>
               Ver as missões
             </a>
           </div>
+          <div class="degraus revelar" style="--ordem:3" aria-hidden="true">
+            <span class="degrau"><i class="b-a">A</i><i class="b-t">T</i></span>
+            <span class="degrau"><i class="b-g">G</i><i class="b-c">C</i></span>
+            <span class="degrau"><i class="b-t">T</i><i class="b-a">A</i></span>
+            <span class="degrau"><i class="b-c">C</i><i class="b-g">G</i></span>
+          </div>
         </div>
 
-        <!-- Hélice de DNA animada (gerada pelo script.js) -->
-        <div class="heroi__visual revelar" style="--ordem:1" aria-hidden="true">
-          <div class="helice" id="helice"></div>
-          <svg class="heroi__avatar"><use href="#avatar"/></svg>
-        </div>
+        <!-- O mascote GeneGênio (ilustração produzida com auxílio de IA generativa e revisada pelos autores) -->
+        <figure class="heroi__visual revelar" style="--ordem:1">
+          <img class="heroi__mascote" src="img/mascote.webp" width="640" height="759"
+               alt="GeneGênio, mascote em forma de dupla hélice de DNA, azul e peludo, acenando e segurando uma bandeira com uma hélice de DNA, num laboratório.">
+          <figcaption class="balao" aria-hidden="true">Oi! Bora investigar? 🧬</figcaption>
+        </figure>
       </div>
 
       <!-- Cartões de apresentação -->
       <div class="fichas">
-        <article class="ficha revelar" style="--ordem:3; --cor:#2F7BF5">
+        <article class="ficha revelar" style="--ordem:3; --cor:#D93C2F">
           <div class="ficha__icone"><svg aria-hidden="true"><use href="#i-dna"/></svg></div>
           <h2>O que é genética?</h2>
           <p>É a parte da Biologia que estuda como as características passam de uma geração para outra e por que cada ser vivo é único. Essas informações ficam guardadas no DNA, dentro das nossas células.</p>
           <button class="ficha__link" type="button" data-perguntar="O que é genética?">Perguntar ao GeneGênio</button>
         </article>
 
-        <article class="ficha revelar" style="--ordem:4; --cor:#6A4CE0">
+        <article class="ficha revelar" style="--ordem:4; --cor:#2E8B3E">
           <div class="ficha__icone"><svg aria-hidden="true"><use href="#i-lupa"/></svg></div>
           <h2>O que vamos investigar?</h2>
           <p>DNA, genes e cromossomos; como as características são herdadas; e o que a ciência realmente diz sobre a diversidade humana.</p>
           <a class="ficha__link" href="#missoes">Conhecer as missões</a>
         </article>
 
-        <article class="ficha revelar" style="--ordem:5; --cor:#9B5DE5">
+        <article class="ficha revelar" style="--ordem:5; --cor:#2F7FCC">
           <div class="ficha__icone"><svg aria-hidden="true"><use href="#i-chat"/></svg></div>
           <h2>Como funciona o GeneGênio?</h2>
           <p>Ele não entrega respostas prontas. Faz perguntas, pede que você explique seu raciocínio e ajuda a testar hipóteses, como numa investigação de verdade.</p>
           <a class="ficha__link" href="#conversar">Conversar agora</a>
         </article>
 
-        <article class="ficha ficha--caderno revelar" style="--ordem:6; --cor:#E0A100">
+        <article class="ficha ficha--caderno revelar" style="--ordem:6; --cor:#F5A524">
           <div class="ficha__icone"><svg aria-hidden="true"><use href="#i-diario"/></svg></div>
           <h2>Diário de Bordo</h2>
           <p>Todo cientista registra o caminho. Anote o que aprendeu, suas hipóteses, descobertas e dúvidas. Os registros ficam salvos neste aparelho.</p>
           <a class="ficha__link" href="#diario">Abrir o diário</a>
         </article>
       </div>
+
+      <!-- Emblemas da investigação -->
+      <section class="vitrine" aria-labelledby="t-emblemas">
+        <div class="vitrine__texto">
+          <h2 id="t-emblemas">Conquiste emblemas</h2>
+          <p>O GeneGênio entrega emblemas quando você observa com cuidado, cria hipóteses, usa evidências e muda de ideia com bons motivos. Não é só acertar: é pensar como cientista.</p>
+        </div>
+        <ul class="emblemas emblemas--vitrine">
+          <li><img src="img/emblema-observador.webp" alt="" width="88" height="88" loading="lazy"><span>Observador Científico</span></li>
+          <li><img src="img/emblema-hipoteses.webp" alt="" width="88" height="88" loading="lazy"><span>Caçador de Hipóteses</span></li>
+          <li><img src="img/emblema-evidencias.webp" alt="" width="88" height="88" loading="lazy"><span>Detetive das Evidências</span></li>
+          <li><img src="img/emblema-investigador.webp" alt="" width="88" height="88" loading="lazy"><span>Investigador Genético</span></li>
+          <li><img src="img/emblema-critico.webp" alt="" width="88" height="88" loading="lazy"><span>Cientista Crítico</span></li>
+          <li><img src="img/emblema-analista-ia.webp" alt="" width="88" height="88" loading="lazy"><span>Analista de IA</span></li>
+          <li><img src="img/emblema-revisor.webp" alt="" width="88" height="88" loading="lazy"><span>Revisor de Hipóteses</span></li>
+          <li class="emblemas__final"><img src="img/emblema-guardiao.webp" alt="" width="88" height="88" loading="lazy"><span>Guardião(ã) da Diversidade Humana</span></li>
+        </ul>
+      </section>
     </section>
 
     <!-- =========================================================
          TELA 2: CONVERSAR COM GENEGÊNIO
          ========================================================= -->
     <section id="conversar" class="tela" aria-labelledby="t-conversar">
-      <div class="painel chat" id="chat">
-        <div class="chat__topo">
-          <svg class="chat__avatar" aria-hidden="true"><use href="#avatar"/></svg>
-          <div class="chat__identidade">
-            <h2 id="t-conversar" tabindex="-1">Conversar com GeneGênio</h2>
-            <p class="chat__status"><span class="chat__ponto" aria-hidden="true"></span>Agente de IA conectado</p>
+      <div class="estacao">
+
+        <!-- Guia da missão: no computador fica sempre aberto ao lado do chat;
+             no celular vira um bloco que abre e fecha acima do chat. -->
+        <details class="guia" id="guia" open>
+          <summary class="guia__resumo">Como usar o GeneGênio</summary>
+          <div class="guia__corpo">
+
+            <div class="guia__abertura">
+              <img class="guia__avatar" src="img/rosto.webp" alt="" width="64" height="64">
+              <div>
+                <p class="guia__rotulo">Laboratório aberto</p>
+                <p class="guia__titulo">Observe, levante hipóteses, investigue.</p>
+              </div>
+            </div>
+            <p class="guia__texto">O GeneGênio não entrega respostas prontas: ele faz perguntas, oferece uma pista por vez e ajuda você a testar suas ideias. Quem chega à conclusão é você.</p>
+
+            <section aria-labelledby="g-decolar">
+              <h3 class="guia__rotulo" id="g-decolar">Antes de começar</h3>
+              <ol class="contagem">
+                <li><span class="contagem__n" aria-hidden="true">1</span><span>Use <strong>janela anônima</strong> (Ctrl + Shift + N) ou <strong>modo visitante</strong> e feche ao terminar, para ninguém ver sua conversa.</span></li>
+                <li><span class="contagem__n" aria-hidden="true">2</span><span>No chat, toque em <strong>“Quero começar minha missão genética 🧬”</strong> ou escreva o que você quer investigar.</span></li>
+                <li><span class="contagem__n" aria-hidden="true">3</span><span>Responda com suas palavras e <strong>explique o seu raciocínio</strong>. Errar faz parte da investigação.</span></li>
+              </ol>
+            </section>
+
+            <section aria-labelledby="g-etapas">
+              <h3 class="guia__rotulo" id="g-etapas">Rota da investigação</h3>
+              <ol class="rota">
+                <li><span aria-hidden="true">🔍</span><b>Observar</b></li>
+                <li><span aria-hidden="true">💡</span><b>Levantar hipótese</b></li>
+                <li><span aria-hidden="true">📚</span><b>Buscar evidências</b></li>
+                <li><span aria-hidden="true">🧪</span><b>Testar a hipótese</b></li>
+                <li><span aria-hidden="true">✏️</span><b>Revisar a explicação</b></li>
+              </ol>
+            </section>
+
+            <section aria-labelledby="g-emblemas">
+              <h3 class="guia__rotulo" id="g-emblemas">Emblemas que você pode conquistar</h3>
+              <ul class="emblemas">
+                <li><img src="img/emblema-observador.webp" alt="" width="88" height="88" loading="lazy"><span>Observador Científico</span></li>
+                <li><img src="img/emblema-hipoteses.webp" alt="" width="88" height="88" loading="lazy"><span>Caçador de Hipóteses</span></li>
+                <li><img src="img/emblema-evidencias.webp" alt="" width="88" height="88" loading="lazy"><span>Detetive das Evidências</span></li>
+                <li><img src="img/emblema-investigador.webp" alt="" width="88" height="88" loading="lazy"><span>Investigador Genético</span></li>
+                <li><img src="img/emblema-critico.webp" alt="" width="88" height="88" loading="lazy"><span>Cientista Crítico</span></li>
+                <li><img src="img/emblema-analista-ia.webp" alt="" width="88" height="88" loading="lazy"><span>Analista de IA</span></li>
+                <li><img src="img/emblema-revisor.webp" alt="" width="88" height="88" loading="lazy"><span>Revisor de Hipóteses</span></li>
+                <li class="emblemas__final"><img src="img/emblema-guardiao.webp" alt="" width="88" height="88" loading="lazy"><span>Guardião(ã) da Diversidade Humana</span></li>
+              </ul>
+              <p class="guia__nota">Os emblemas premiam o seu raciocínio, não só as respostas certas.</p>
+            </section>
+
+            <details class="glossario">
+              <summary>Glossário rápido</summary>
+              <dl>
+                <dt>DNA</dt><dd>Molécula que guarda as informações hereditárias, escrita com quatro “letras”: A, T, C e G.</dd>
+                <dt>Gene</dt><dd>Trecho do DNA com a informação para uma característica.</dd>
+                <dt>Cromossomo</dt><dd>Estrutura formada por DNA bem enrolado; os seres humanos têm 23 pares.</dd>
+                <dt>Alelo</dt><dd>Cada versão de um mesmo gene (por exemplo, A e a).</dd>
+                <dt>Dominante</dt><dd>Alelo que se manifesta mesmo quando há só um (A em Aa).</dd>
+                <dt>Recessivo</dt><dd>Alelo que só se manifesta quando há dois iguais (aa).</dd>
+                <dt>Genótipo</dt><dd>O par de alelos que a pessoa tem (AA, Aa ou aa).</dd>
+                <dt>Fenótipo</dt><dd>A característica que se observa, resultado do genótipo e do ambiente.</dd>
+                <dt>Hipótese</dt><dd>Explicação provisória, que pode ser testada e revisada.</dd>
+                <dt>Evidência</dt><dd>Dado ou observação que apoia ou contraria uma hipótese.</dd>
+              </dl>
+            </details>
+
+            <div class="alerta" role="note">
+              <strong>Nunca digite seu nome completo, telefone, endereço ou senhas.</strong>
+              O que você escreve passa por empresas de tecnologia com servidores fora do Brasil.
+            </div>
           </div>
+        </details>
+
+        <div class="painel chat" id="chat">
+          <div class="chat__topo">
+            <img class="chat__avatar" src="img/rosto.webp" alt="" width="56" height="56">
+            <div class="chat__identidade">
+              <h2 id="t-conversar" tabindex="-1">Conversar com GeneGênio</h2>
+              <p class="chat__status"><span class="chat__ponto" aria-hidden="true"></span>Tutor de Genética · 9º ano</p>
+            </div>
+          </div>
+
+          <!-- Aviso que aparece quando o estudante chega pelo botão de uma missão -->
+          <p class="chat__aviso" id="chat-aviso" role="status" hidden></p>
+
+          <!-- Agente GeneGênio criado no Dify como Chatbot (recriado em 29/11/2026),
+               incorporado por iframe. Para trocar de agente, altere apenas o endereço em src. -->
+          <iframe
+            id="agente-iframe"
+            class="chat__iframe"
+            src="https://udify.app/chatbot/ewKNs6HdDzwkq7ou"
+            title="Chat com o agente GeneGênio"
+            allow="microphone; clipboard-write"
+            loading="lazy"></iframe>
+
+          <p class="chat__dica"><strong>Nunca digite seu nome completo, telefone, endereço ou senhas.</strong> O GeneGênio é uma inteligência artificial e pode errar: em caso de dúvida, quem decide é seu professor ou sua professora.</p>
         </div>
 
-        <!-- Aviso que aparece quando o estudante chega pelo botão de uma missão -->
-        <p class="chat__aviso" id="chat-aviso" role="status" hidden></p>
-
-        <!-- Agente GeneGênio criado no Dify como Chatbot (recriado em 29/11/2026),
-             incorporado por iframe. Para trocar de agente, altere apenas o endereço em src. -->
-        <iframe
-          id="agente-iframe"
-          class="chat__iframe"
-          src="https://udify.app/chatbot/ewKNs6HdDzwkq7ou"
-          title="Chat com o agente GeneGênio"
-          allow="microphone; clipboard-write"
-          loading="lazy"></iframe>
-
-        <p class="chat__dica">O GeneGênio é uma inteligência artificial e pode errar. Confira as informações com seu professor ou sua professora.</p>
       </div>
     </section>
 
@@ -259,7 +367,7 @@
          ========================================================= -->
     <section id="sobre" class="tela" aria-labelledby="t-sobre">
       <article class="painel sobre">
-        <svg class="sobre__icone" aria-hidden="true"><use href="#i-info"/></svg>
+        <img class="sobre__icone" src="img/rosto.webp" alt="" width="72" height="72">
         <h2 id="t-sobre" tabindex="-1">Sobre o Projeto</h2>
 
         <p>
@@ -309,9 +417,17 @@
   </main>
 
   <footer class="rodape">
-    <p>GeneGênio Lab é um ambiente educacional de pesquisa. O GeneGênio é uma inteligência artificial e pode errar.</p>
+    <p>GeneGênio Lab é um ambiente educacional de pesquisa (Educimat/Ifes). O GeneGênio é uma inteligência artificial e pode errar.</p>
   </footer>
 
   <script src="script.js"></script>
+
+  <!-- VLibras: tradutor oficial para Libras (Governo Federal) -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>try { new window.VLibras.Widget("https://vlibras.gov.br/app"); } catch (e) {}</script>
 </body>
 </html>
