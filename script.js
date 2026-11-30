@@ -808,3 +808,23 @@ if (!modoIframe) configurarChat();
 configurarDiario();
 configurarMissoes();
 mostrarTela(location.hash.slice(1) || "inicio", false);
+
+/* ---------- Tamanho da letra e guia da missão ---------- */
+(function () {
+  const raiz = document.documentElement;
+  let tamanho = 16;
+  try { tamanho = parseInt(localStorage.getItem("genegenio-lab:letra"), 10) || 16; } catch (e) {}
+  const aplicar = () => {
+    raiz.style.fontSize = tamanho + "px";
+    try { localStorage.setItem("genegenio-lab:letra", tamanho); } catch (e) {}
+  };
+  aplicar();
+  const mais = document.getElementById("letra-mais");
+  const menos = document.getElementById("letra-menos");
+  if (mais) mais.addEventListener("click", () => { tamanho = Math.min(22, tamanho + 2); aplicar(); });
+  if (menos) menos.addEventListener("click", () => { tamanho = Math.max(14, tamanho - 2); aplicar(); });
+
+  // No celular, o guia começa fechado para o chat aparecer logo
+  const guia = document.getElementById("guia");
+  if (guia && window.matchMedia("(max-width: 900px)").matches) guia.open = false;
+})();
